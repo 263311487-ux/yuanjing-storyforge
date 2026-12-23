@@ -12,6 +12,8 @@ Run scripts/validate_manifest.py on the example contract. Use scripts/run_mock.p
 
 Use `python -m ai_comic_drama.studio demo --no-open` for a portable illustrated example. Run `scripts/run_mock.py MANIFEST --dry-run --state STATE` before revisions. Review changed shots and unresolved submissions. Keep an existing task with unknown status on hold. For downloaded revisions use `scripts/assemble_plan.py MANIFEST --state STATE --out PLAN`. Studio reports are planning evidence only.
 
+Use `python -m ai_comic_drama.studio retakes EP01.json EP02.json` to review revisions in story order. With no episode files this opens a three-episode offline example. A budget selection is a planning choice only. Preserve the source and use `--apply retakes.json --out NEW_DIRECTORY` to write reviewed text changes. See [retakes](references/retakes.md).
+
 For a first successful offline run, use `python3 scripts/quickstart.py`. It writes a reproducible artifact index under `work/quickstart/` without contacting a paid provider.
 For a new episode, start with `python3 scripts/init_manifest.py --out work/episode.json --title "..."`, fill the required fields, then validate.
 If installation is uncertain, run `python3 scripts/doctor.py`; it reports offline readiness and optional encoder/provider CLI availability without making paid calls.

@@ -2,6 +2,8 @@
 
 ## In this branch
 
+- Three-episode local retake planner with declared handoffs, selective estimates and reversible draft export.
+
 - Local timed review, optional reference art, cost evidence, caption flags and exportable notes.
 - Input-aware revisions, interrupted submission recovery and current-download assembly.
 - Explicit story facts, downstream edit review, camera moves and local sound tracks.
@@ -11,7 +13,7 @@
 
 | Production lesson | Open-source implementation to try | Evidence required |
 | --- | --- | --- |
-| A scene rewrite can change later scenes | Carry selected end states into subsequent episodes after author review | Flag a missing handoff and allow an intentional change |
+| A scene rewrite can change later scenes | Test intentional state resets, flashbacks and gaps with independent creators | Flag a missing handoff and allow an intentional change |
 | A director needs alternatives before paying | Play alternative cuts side by side with shared art and different timing | Export both plans and show the cost delta without a provider call |
 | A change to one line can shift a whole scene | Compare planned captions with a supplied transcript | Flag omissions and timestamp drift on licensed fixtures |
 | Retry costs can exceed the first quote | Reconcile receipts per attempt and release verified holds | Exercise missing, duplicate and partial provider records |

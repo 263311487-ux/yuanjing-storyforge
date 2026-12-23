@@ -4,6 +4,27 @@
 
 ![《最后一束光》分镜预演](assets/studio-preview.png)
 
+这是 [@263311487-ux](https://github.com/263311487-ux) 的个人开源项目。Skill 和 Studio 共用本地分镜文件。
+
+## 改一句剧情，后面哪些镜头要动？
+
+```sh
+python3 -m ai_comic_drama.studio retakes
+```
+
+点击「试一试 · 把钥匙留给林」。第一集没交出钥匙，第二集谁来开门，第三集谁来归还？打开紫色镜头查看原因，勾选需补拍的镜头，检查费用变化。可以撤销、重做、导出和读回返修单。只在本地推演，不会下单。
+
+![三集返修示例](assets/retakes.png)
+
+自有分镜文件按剧情顺序传入。以下文件名仅为示例。
+
+```sh
+storyforge retakes ep1.json ep2.json ep3.json --rate 0.588 --minimum 6
+storyforge retakes ep1.json ep2.json ep3.json --apply retakes.json --out work/draft-02
+```
+
+单价为示例值，不传单价时自有项目显示「未设费率」。只改独立字幕不增加视频生成估算。对白、画面和出镜状态改动按整镜重拍保守估算。另选的复核镜头只参与预算，不改原稿。应用返修单时，原清单内容及顺序必须匹配，新目录必须不存在。完整说明见[返修指南](references/retakes.md)。
+
 ## 先看一遍示例
 
 在仓库根目录用 Python 3.11 或更新版本运行。Windows 可将 python3 换成 python 或 py -3.11。

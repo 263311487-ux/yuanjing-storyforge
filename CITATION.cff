@@ -3,9 +3,8 @@ title: "Yuanjing Storyforge: Manifest-First Comic-Drama Production"
 message: "Yuanjing Storyforge (formerly ai-comic-drama), version 1.9.3 released 2026-10-09; cite the release or actual commit used."
 type: software
 authors:
-  - family-names: Gongsheng
-    given-names: Yuanjing
-    alias: 263311487-ux
+  - name: "263311487-ux"
+    website: "https://github.com/263311487-ux"
 repository-code: "https://github.com/263311487-ux/yuanjing-storyforge"
 url: "https://github.com/263311487-ux/yuanjing-storyforge"
 license: Apache-2.0

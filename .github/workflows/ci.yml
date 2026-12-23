@@ -27,6 +27,8 @@ jobs:
       - run: python scripts/qa_report.py --manifest examples/episode.json --out work/ci-qa.json
       - run: python scripts/quickstart.py examples/episode.json --out work/ci-quickstart
       - run: storyforge report --strict-story --out work/ci-story.json
+      - run: storyforge retakes --no-open --out work/retakes.html
+      - run: node tests/retakes.test.cjs
       - run: storyforge demo --no-open --out work/ci-demo.html
       - run: storyforge report examples/episode.json --rate 0.588 --minimum 6
       - run: python scripts/validate_manifest.py ai_comic_drama/demo.json --strict

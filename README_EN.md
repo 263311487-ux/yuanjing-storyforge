@@ -4,6 +4,18 @@ Plan the cut before spending money on video. Play a timed shot list, review capt
 
 [简体中文](README_CN.md) · [Studio guide](references/studio.md) · [Roadmap](ROADMAP.md) · [Latest stable release](https://github.com/263311487-ux/yuanjing-storyforge/releases/latest)
 
+**An independent project by [@263311487-ux](https://github.com/263311487-ux).** The Skill and Studio share the same local shot files.
+
+## What changes if the keeper keeps the key?
+
+```sh
+python3 -m ai_comic_drama.studio retakes
+```
+
+Click **试一试 · 把钥匙留给林** in the three-episode example. One shot changes, three need review and four stay intact. With the example rate, a single new shot costs an estimated CNY 4.70 versus 32.93 for a full redraw. Toggle an affected shot, undo the edit or export a plan and load it again. No model runs. [Walkthrough and limitations](references/retakes.md).
+
+![Retake planner showing new dialogue, the keeper and affected shots](assets/retakes.png)
+
 ![Studio showing The Last Beacon, shot timing and the cost breakdown](assets/studio-preview.png)
 
 ## Try the Studio preview

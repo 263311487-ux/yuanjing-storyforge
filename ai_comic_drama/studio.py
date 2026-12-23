@@ -3,6 +3,7 @@ import argparse
 import base64
 from importlib.resources import files
 import json
+import sys
 from pathlib import Path
 import webbrowser
 
@@ -65,7 +66,11 @@ def render(data):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(description=__doc__)
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "retakes":
+        from .retakes import main as retakes
+        return retakes(argv[1:])
+    p = argparse.ArgumentParser(description=__doc__, epilog="storyforge retakes --help for cross-episode revisions")
     p.add_argument("command", choices=["studio", "demo", "report"])
     p.add_argument("manifest", nargs="?", type=Path)
     p.add_argument("--out", type=Path)

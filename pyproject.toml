@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "yuanjing-storyforge"
-version = "1.10.0.dev0"
+version = "1.10.0.dev1"
 description = "Manifest-first AI comic-drama production planning and offline QA tools"
 readme = "README_EN.md"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
-authors = [{ name = "Yuanjing Storyforge contributors" }]
+authors = [{ name = "263311487-ux" }]
 keywords = ["agent-skill", "comic-drama", "storyboard", "video-workflow"]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -37,4 +37,4 @@ packages = ["ai_comic_drama"]
 storyforge = "ai_comic_drama.studio:main"
 
 [tool.setuptools.package-data]
-ai_comic_drama = ["desk.html", "demo.json"]
+ai_comic_drama = ["desk.html", "demo.json", "retakes.html", "retakes.js", "season.json"]

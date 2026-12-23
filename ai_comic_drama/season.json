@@ -1,0 +1,198 @@
+[
+  {
+    "schema_version": "0.1",
+    "episode_id": "EP01",
+    "title": "雾里的来信",
+    "ratio": "16:9",
+    "language": "zh-CN",
+    "delivery": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24,
+      "audio": true,
+      "subtitles": true
+    },
+    "release_metadata": {
+      "platform": "demo",
+      "ai_disclosure": "Original planning example",
+      "copyright_basis": "Original screenplay",
+      "cover": "Storyboard",
+      "description": "雾里的来信"
+    },
+    "provider": {
+      "name": "mock",
+      "mode": "dry-run"
+    },
+    "budget": {
+      "max_attempts": 16,
+      "max_shot_attempts": 2
+    },
+    "shots": [
+      {
+        "id": "S01",
+        "purpose": "停航通知",
+        "action": "林关掉码头广播，最后一班船消失在雾里。",
+        "camera": "全景 · 固定",
+        "duration": 5,
+        "dialogue": "今晚停航。",
+        "end_state": "停航通知",
+        "requires": {},
+        "sets": {}
+      },
+      {
+        "id": "S02",
+        "purpose": "钥匙的去向",
+        "action": "林把黄铜钥匙交给阿禾，指了指旧灯塔。",
+        "camera": "特写 · 推近",
+        "duration": 8,
+        "dialogue": "天黑前，把灯点起来。",
+        "end_state": "钥匙的归属已经确定",
+        "requires": {},
+        "sets": {
+          "钥匙.持有人": "阿禾"
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": "0.1",
+    "episode_id": "EP02",
+    "title": "上锁的塔门",
+    "ratio": "16:9",
+    "language": "zh-CN",
+    "delivery": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24,
+      "audio": true,
+      "subtitles": true
+    },
+    "release_metadata": {
+      "platform": "demo",
+      "ai_disclosure": "Original planning example",
+      "copyright_basis": "Original screenplay",
+      "cover": "Storyboard",
+      "description": "上锁的塔门"
+    },
+    "provider": {
+      "name": "mock",
+      "mode": "dry-run"
+    },
+    "budget": {
+      "max_attempts": 16,
+      "max_shot_attempts": 2
+    },
+    "shots": [
+      {
+        "id": "S01",
+        "purpose": "陌生船影",
+        "action": "潮水拍上堤坝。黑暗中，一艘小船偏离航道。",
+        "camera": "远景 · 横移",
+        "duration": 7,
+        "dialogue": "",
+        "end_state": "陌生船影",
+        "requires": {},
+        "sets": {}
+      },
+      {
+        "id": "S02",
+        "purpose": "打开塔门",
+        "action": "阿禾用黄铜钥匙打开灯塔的铁门。",
+        "camera": "近景 · 跟拍",
+        "duration": 6,
+        "dialogue": "",
+        "end_state": "打开塔门",
+        "requires": {
+          "钥匙.持有人": "阿禾"
+        },
+        "sets": {
+          "塔门": "已开"
+        }
+      },
+      {
+        "id": "S03",
+        "purpose": "跑上楼梯",
+        "action": "她推门跑上旋梯，油灯的影子掠过白墙。",
+        "camera": "中景 · 仰拍",
+        "duration": 5,
+        "dialogue": "等我。",
+        "end_state": "跑上楼梯",
+        "requires": {
+          "塔门": "已开"
+        },
+        "sets": {},
+        "continuity_from": "S02"
+      }
+    ]
+  },
+  {
+    "schema_version": "0.1",
+    "episode_id": "EP03",
+    "title": "天亮之前",
+    "ratio": "16:9",
+    "language": "zh-CN",
+    "delivery": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24,
+      "audio": true,
+      "subtitles": true
+    },
+    "release_metadata": {
+      "platform": "demo",
+      "ai_disclosure": "Original planning example",
+      "copyright_basis": "Original screenplay",
+      "cover": "Storyboard",
+      "description": "天亮之前"
+    },
+    "provider": {
+      "name": "mock",
+      "mode": "dry-run"
+    },
+    "budget": {
+      "max_attempts": 16,
+      "max_shot_attempts": 2
+    },
+    "shots": [
+      {
+        "id": "S01",
+        "purpose": "重新点灯",
+        "action": "第一束灯光照进雾里，船头开始转向。",
+        "camera": "远景 · 拉远",
+        "duration": 9,
+        "dialogue": "",
+        "end_state": "重新点灯",
+        "requires": {},
+        "sets": {}
+      },
+      {
+        "id": "S02",
+        "purpose": "归还钥匙",
+        "action": "阿禾把黄铜钥匙放回林的掌心。",
+        "camera": "特写 · 固定",
+        "duration": 5,
+        "dialogue": "船靠岸了。",
+        "end_state": "归还钥匙",
+        "requires": {
+          "钥匙.持有人": "阿禾"
+        },
+        "sets": {
+          "钥匙.持有人": "林"
+        }
+      },
+      {
+        "id": "S03",
+        "purpose": "雾散",
+        "action": "太阳升起，林将钥匙挂回值班室墙上。",
+        "camera": "全景 · 固定",
+        "duration": 8,
+        "dialogue": "",
+        "end_state": "雾散",
+        "requires": {
+          "钥匙.持有人": "林"
+        },
+        "sets": {}
+      }
+    ]
+  }
+]
