@@ -4,7 +4,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; media-src data:"
   />
   <title>Storyforge Studio · 分镜预演</title>
   <style>
@@ -223,6 +223,51 @@
         flex-basis: 140px;
       }
     }
+    #tracks {
+      margin-top: 14px;
+      gap: 12px;
+    }
+    #tracks label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    #tracks input {
+      min-width: 0;
+      width: 84px;
+    }
+    #beats {
+      margin: 10px 0;
+      line-height: 1.9;
+    }
+    #conflicts button {
+      margin: 5px;
+      overflow-wrap: anywhere;
+    }
+    #art {
+      transform-origin: center;
+    }
+    #strip {
+      margin-bottom: 0;
+    }
+    #story {
+      margin-top: 12px;
+    }
+    #story summary {
+      cursor: pointer;
+      color: #efc994;
+    }
+    .changing {
+      color: #9ed8ce;
+    }
+    #sub {
+      background: #08141d70;
+      width: fit-content;
+      max-width: 86%;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0 10px;
+    }
   </style>
   <main>
     <header>
@@ -231,6 +276,7 @@
       ><button class="end" id="save">导出审片笔记 ↓</button>
     </header>
     <h1 id="title"></h1>
+    <div id="impact" hidden></div>
     <div class="grid">
       <div>
         <figure>
@@ -250,6 +296,16 @@
             aria-label="时间轴"
           /><time id="clock"></time>
         </nav>
+        <div id="tracks" class="row">
+          <button id="motion" aria-pressed="true">运镜 开</button>
+          <span id="mix" class="row"></span>
+          <small id="soundStatus"></small>
+        </div>
+        <details open id="story">
+          <summary id="storyLabel"></summary>
+          <div id="beats"></div>
+          <div id="conflicts"></div>
+        </details>
       </div>
       <aside>
         <small id="index"></small>
@@ -352,13 +408,101 @@
         (i >= 2 ? "#ffdf8b" : "#496479") +
         '"/></g>' +
         (i >= 2
-          ? '<path d="M247 123L960 40V315Z" fill="#fff1be" opacity=".38"/>'
+          ? '<path id="beam" d="M247 123L960 40V315Z" fill="#fff1be" opacity=".38"/>'
           : "") +
-        '<g transform="translate(' +
+        '<g id="boat" transform="translate(' +
         boat +
-        ' 362)"><path d="M-43 0H43L24 13H-25Z M-11 0V-18H15V0 M2 -15V-51" fill="#0b1724" stroke="#0b1724" stroke-width="3"/><circle cy="-50" r="5" fill="#fff3bb"/></g></svg>'
+        ' 362)"><path d="M-43 0H43L24 13H-25Z M-11 0V-18H15V0 M2 -15V-51" fill="#0b1724" stroke="#0b1724" stroke-width="3"/><circle id="signal" cy="-50" r="5" fill="#fff3bb"/></g></svg>'
       );
     }
+    const audioTracks = [];
+    for (const [key, label, level] of [
+      ["voice", "对白", 1],
+      ["music", "配乐", 0.42],
+    ]) {
+      if (!data[key]) continue;
+      const track = new Audio(data[key]);
+      track.volume = level;
+      track.onerror = () => put("soundStatus", label + "无法解码");
+      audioTracks.push(track);
+      const panel = document.createElement("label"),
+        input = document.createElement("input");
+      input.type = "range";
+      input.min = 0;
+      input.max = 1;
+      input.step = 0.01;
+      input.value = level;
+      input.oninput = () => (track.volume = Number(input.value));
+      panel.append(label, input);
+      $("mix").append(panel);
+    }
+    function syncAudio() {
+      for (const track of audioTracks) {
+        if (pos >= track.duration) {
+          track.pause();
+          continue;
+        }
+        track.currentTime = pos;
+        track.play().catch((err) => {
+          if (err.name !== "AbortError") put("soundStatus", "音频未播放");
+        });
+      }
+    }
+    let motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function motionLabel() {
+      put("motion", motion ? "运镜 开" : "运镜 关");
+      $("motion").setAttribute("aria-pressed", String(motion));
+    }
+    motionLabel();
+    $("motion").onclick = () => {
+      motion = !motion;
+      motionLabel();
+      draw(pos);
+    };
+    function animateShot(s, i) {
+      const u = Math.min(1, Math.max(0, (pos - starts[i]) / s.duration)),
+        ease = u * u * (3 - 2 * u);
+      const art = $("art");
+      const enabled = motion && (s.still || data.illustrated);
+      const move = enabled ? s.direction.move : "hold";
+      const transforms = {
+        hold: "none",
+        push: "scale(" + (1 + 0.18 * ease) + ")",
+        pull: "scale(" + (1.18 - 0.18 * ease) + ")",
+        left: "translateX(" + (-6 + 12 * ease) + "%) scale(1.14)",
+        right: "translateX(" + (6 - 12 * ease) + "%) scale(1.14)",
+        rise: "translateY(" + (-6 + 12 * ease) + "%) scale(1.14)",
+      };
+      art.style.transform = transforms[move];
+      if (!data.illustrated || s.still) return;
+      const boat = art.querySelector("#boat"),
+        beam = art.querySelector("#beam"),
+        light = art.querySelector("#signal");
+      if (boat)
+        boat.setAttribute(
+          "transform",
+          "translate(" +
+            ([816, 718, 615, 502][i] -
+              [98, 103, 113, 112][i] * (motion ? u : 0)) +
+            " " +
+            (362 + (motion ? 2 * Math.sin(pos * 2) : 0)) +
+            ")",
+        );
+      if (light)
+        light.setAttribute(
+          "r",
+          i === 1 && motion && u < 0.9 && u % 0.3 < 0.125 ? 11 : 4,
+        );
+      if (beam)
+        beam.setAttribute(
+          "opacity",
+          motion ? 0.26 + 0.16 * Math.cos(u * 6.28) : 0.38,
+        );
+    }
+    const pairs = (obj) =>
+      Object.entries(obj)
+        .map(([key, val]) => key + " · " + val)
+        .join("，") || "—";
     function draw(t) {
       pos = Math.min(total, Math.max(0, t));
       $("seek").value = pos;
@@ -372,7 +516,12 @@
           .map((c) => c.text)
           .join(" · "),
       );
-      if (current === i) return;
+      if (current === i) return animateShot(s, i);
+      const beat = data.story.beats[i];
+      put(
+        "beats",
+        "入镜  " + pairs(beat.requires) + "  →  出镜  " + pairs(beat.sets),
+      );
       current = i;
       buttons.forEach((b, j) => b.setAttribute("aria-current", j === i));
       const active = buttons[i],
@@ -408,10 +557,15 @@
         $("art").style.cssText =
           "height:100%;padding:12%;display:grid;place-items:center;background:linear-gradient(125deg,#1a2a35,#405157);font-size:clamp(15px,2vw,27px);overflow:auto;overflow-wrap:anywhere";
       }
+      animateShot(s, i);
       const b = data.budget?.shots[s.id];
       $("facts").replaceChildren();
       for (const [key, val] of [
         ["镜头", s.camera],
+        ["景别", s.direction.framing],
+        ["调度", s.direction.blocking],
+        ["表演", s.direction.performance],
+        ["声音", s.direction.sound],
         ["场景", s.scene],
         ["人物", s.roles?.join(" · ")],
         ["承接", s.continuity_from],
@@ -432,6 +586,7 @@
     }
     function pause() {
       playing = false;
+      audioTracks.forEach((a) => a.pause());
       put("play", "▶ 播放");
     }
     function jump(t) {
@@ -450,6 +605,7 @@
       if (playing) return pause();
       if (pos >= total) draw(0);
       playing = true;
+      syncAudio();
       put("play", "Ⅱ 暂停");
       previous = performance.now();
       cancelAnimationFrame(frame);
@@ -464,9 +620,23 @@
       const link = document.createElement("a");
       link.download = "review-notes.json";
       link.href = URL.createObjectURL(
-        new Blob([JSON.stringify({ title: data.title, notes }, null, 2)], {
-          type: "application/json",
-        }),
+        new Blob(
+          [
+            JSON.stringify(
+              {
+                title: data.title,
+                notes,
+                impact: data.impact,
+                continuity: data.story.issues,
+              },
+              null,
+              2,
+            ),
+          ],
+          {
+            type: "application/json",
+          },
+        ),
       );
       link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 1000);
@@ -536,6 +706,56 @@
         count +
         " 条需复核",
     );
+    if (data.impact) {
+      const d = data.impact;
+      $("impact").hidden = false;
+      put(
+        "impact",
+        "改稿对照 · 直接改动 " +
+          d.changed.length +
+          " · 关联复核 " +
+          Object.keys(d.review).length +
+          " · 删除 " +
+          (d.removed.join("、") || "无") +
+          " · 字幕 " +
+          (d.caption_edits.join("、") || "无") +
+          (d.reordered ? " · 镜序有调整" : ""),
+      );
+      for (const [i, s] of shots.entries()) {
+        const why = d.review[s.id];
+        if (why || d.changed.includes(s.id))
+          button(
+            "impact",
+            s.id + (why ? " 复核 " + why.join("、") : " 已改"),
+            () => jump(starts[i]),
+          );
+      }
+    }
+    const story = data.story;
+    const tracked = story.beats.some(
+      (b) => Object.keys(b.requires).length || Object.keys(b.sets).length,
+    );
+    $("story").hidden = !tracked;
+    put("storyLabel", "连续性 · " + story.issues.length + " 处待复核");
+    for (const issue of story.issues) {
+      const i = shots.findIndex((s) => s.id === issue.shot);
+      button(
+        "conflicts",
+        issue.shot +
+          " · " +
+          issue.key +
+          " 需要 " +
+          issue.expected +
+          "，前情 " +
+          (issue.actual ?? "未交代") +
+          (issue.source ? " (" + issue.source + ")" : ""),
+        () => jump(starts[i]),
+      );
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) pause();
+    });
+    if (data.voice) put("soundStatus", "临时对白 · 仅供预演");
     draw(0);
   </script>
 </html>

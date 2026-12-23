@@ -36,6 +36,17 @@ python3 scripts/quickstart.py examples/episode.json --out work/first
 - `--receipts` 接收按镜头汇总的 JSON，例如 `{"S01":"3.53"}`。金额由使用者提供。未提交回执的镜头保留待核实状态。
 - 报告的 `--cap` 超额返回退出码 2。对实际运行器设置预算，需要在清单里同时配置 `budget.video_pricing` 和 `budget.max_reserved`。详见[操作说明](references/studio.md)。
 
+## 导演预演与改稿对照
+
+点击播放查看示例的运镜、人物调度、表演提示与配乐。选择「运镜 关」可以静看画面。示例配乐由程序在本地合成。自己的项目可以提供从第 0 秒对齐的本地音轨，页面分别控制两轨音量。临时对白只用于预演，不修改视频原声。
+
+```sh
+storyforge studio work/new.json --compare work/old.json --music work/music.wav --voice work/voice.wav
+storyforge report work/new.json --compare work/old.json --strict-story
+```
+
+以上命令使用自备文件。参考 [示例清单](ai_comic_drama/demo.json) 填写 direction、requires 和 sets。story_state 定义初始事实，每镜先检查入镜条件，再应用出镜变化。倒叙可用独立 timeline。报告的 review 只标记待复核镜头。修订对照不自动改稿或重拍。只有明确填写的事实能参与检查，画面与剧本是否相符仍需人工判断。
+
 ## 修改和返修
 
 ```sh

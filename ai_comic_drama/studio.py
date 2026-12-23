@@ -8,6 +8,8 @@ import webbrowser
 
 from .captions import inspect_srt
 from .costs import ledger
+from .direction import track_story, direction, edit_impact
+from .soundtrack import beacon_score, local_track
 from .subtitles import srt_for_manifest
 
 
@@ -25,7 +27,9 @@ def build(manifest, *, rate=None, minimum=0, reserve="0.10", cap=None,
     fields = ("id", "duration", "purpose", "action", "camera", "end_state",
               "scene", "roles", "continuity_from")
     return dict(title=manifest.get("title", ""), ratio=manifest.get("ratio", ""),
-                shots=[{k: s[k] for k in fields if k in s} for s in shots],
+                story=track_story(manifest),
+                shots=[dict({k: s[k] for k in fields if k in s}, direction=direction(s))
+                       for s in shots],
                 cues=inspect_srt(srt_for_manifest(manifest) if srt is None else srt),
                 source="planned" if srt is None else "SRT",
                 currency=currency, budget=budget if rate is not None else None)
@@ -73,6 +77,10 @@ def main(argv=None):
     p.add_argument("--receipts", type=Path, help="JSON object mapping shot IDs to amounts")
     p.add_argument("--srt", type=Path)
     p.add_argument("--boards", type=Path, help="Embed ID.jpg, ID.png or ID.webp in HTML")
+    p.add_argument("--compare", type=Path, help="Earlier manifest for edit impact review")
+    p.add_argument("--music", type=Path, help="Local WAV/MP3 score from the start")
+    p.add_argument("--voice", type=Path, help="Local WAV/MP3 dialogue from the start")
+    p.add_argument("--strict-story", action="store_true", help="Exit 3 on fact conflicts")
     p.add_argument("--no-open", action="store_true")
     a = p.parse_intermixed_args(argv)
     source = a.manifest or files("ai_comic_drama").joinpath("demo.json")
@@ -85,6 +93,18 @@ def main(argv=None):
                      currency=a.currency, reserve=a.reserve,
                      receipts=json.loads(a.receipts.read_text(encoding="utf-8")) if a.receipts else None,
                      srt=a.srt.read_text(encoding="utf-8-sig") if a.srt else None)
+        if a.command == "report" and (a.voice or a.music):
+            p.error("Audio tracks are for HTML only")
+        if a.compare:
+            previous = json.loads(a.compare.read_text(encoding="utf-8"))
+            data["impact"] = edit_impact(previous, manifest)
+        if a.command != "report":
+            if a.voice:
+                data["voice"] = local_track(a.voice)
+            if a.music:
+                data["music"] = local_track(a.music)
+            elif not a.manifest:
+                data["music"] = beacon_score()
         if a.boards:
             if a.command == "report":
                 p.error("--boards is for HTML only")
@@ -95,7 +115,7 @@ def main(argv=None):
     report = a.command == "report"
     out = a.out or Path("work/review.json" if report else "work/studio.html")
     if any(src and src.resolve() == out.resolve()
-           for src in (a.manifest, a.srt, a.receipts)):
+           for src in (a.manifest, a.srt, a.receipts, a.music, a.voice, a.compare)):
         p.error("Choose an output different from the inputs")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, ensure_ascii=False, indent=2) if report else render(data),
@@ -105,7 +125,7 @@ def main(argv=None):
         webbrowser.open(out.resolve().as_uri())
     if data["budget"] and data["budget"]["over_budget"]:
         return 2
-    return 0
+    return 3 if a.strict_story and data["story"]["issues"] else 0
 
 
 if __name__ == "__main__":

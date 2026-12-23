@@ -16,6 +16,30 @@ The offline HTML embeds selected shot fields, dialogue, local JPG/PNG/WebP board
 
 The timing inspector flags non-positive, overlapping, short (<0.8s), long (>7s) and fast (>17 non-space characters per second) captions. Defaults are heuristics. Use external SRT for measured timing. A subtitle override updates the text layer only. Edit dialogue for spoken lines.
 
+## Direction, audio and continuity
+
+The illustrated demo includes an original synthesized score. Use the motion toggle to disable moves. For custom projects supply local boards and set optional shot fields as illustrated below.
+
+```json
+{
+  "direction": {
+    "framing": "Medium",
+    "move": "push",
+    "blocking": "Cross from the door to the lantern",
+    "performance": "Listen before answering",
+    "sound": "Distant bell"
+  },
+  "requires": {"lamp": "off"},
+  "sets": {"lamp": "on"}
+}
+```
+
+Moves are hold, push, pull, left, right and rise. Text-only shots stay still. Use optional `--voice` and `--music` with local, episode-length WAV or MP3 files (up to 32 MiB each, from time zero). Tracks are embedded in HTML. They never replace source audio. Do not distribute pages containing private or unlicensed material.
+
+Initialize the main timeline with a manifest-level `story_state` object. Facts use nonempty string keys and values. A named shot `timeline` starts with no facts and isolates a flashback. In manifest order the checker first compares requirements and then records declared changes, even after a conflict. It cannot infer facts from dialogue or images. The report includes final state by timeline.
+
+Run `storyforge report work/new.json --compare work/old.json --strict-story`. Compare two manifests for the same episode. The impact list distinguishes changed render inputs, removed shots, caption overrides, order changes and shots to review through earlier continuity links or fact conflicts. It does not authorize resubmission. Strict story mode returns code 3 on a fact conflict after writing the report. A cost cap failure takes precedence. The standalone continuity checker also verifies asset IDs and link order.
+
 ## Cost controls
 
 For four shots of 23, 23, 22 and 22 seconds at 0.588 per second, the estimate is 52.92. With a 10% cushion, the sum of per-shot reservations is 58.20. Each calculation rounds half up to cents. A receipt of zero is different from a missing receipt. Report totals include only supplied receipts in the reported column. No currency conversion, provider reconciliation, taxes, storage, images or voice fees are included.

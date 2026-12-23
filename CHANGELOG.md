@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add shot direction, animated preview, optional audio, declared story-state checks and edit comparisons.
+
 - Preview timed storyboards, local reference images, SRT issues and per-shot costs in an offline Studio page.
 - Track changed inputs, preserve revisions and stop before resubmitting unresolved jobs.
 - Add state-aware assembly, a packaged demo and the storyforge command.

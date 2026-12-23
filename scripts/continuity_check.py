@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Check shot continuity references and asset IDs without contacting a provider."""
-import argparse, json
+import argparse, json, sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from ai_comic_drama.direction import track_story
+
 
 def main():
     p=argparse.ArgumentParser(description=__doc__); p.add_argument('manifest'); p.add_argument('--json',action='store_true'); a=p.parse_args()
@@ -15,6 +19,7 @@ def main():
         if s.get('scene') and scenes and s['scene'] not in scenes: issues.append({'shot':sid,'type':'unknown_scene','value':s['scene']})
         for role in s.get('roles',[]):
             if chars and role not in chars: issues.append({'shot':sid,'type':'unknown_character','value':role})
+    issues.extend(track_story(d)['issues'])
     result={'status':'PASS' if not issues else 'FAIL','shot_count':len(shots),'issues':issues}
     print(json.dumps(result,ensure_ascii=False,indent=2) if a.json else ('PASS: continuity and asset references' if not issues else 'FAIL: '+str(len(issues))+' continuity issues'))
     return 0 if not issues else 1

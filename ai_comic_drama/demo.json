@@ -39,13 +39,26 @@
       }
     ]
   },
+  "story_state": { "灯芯": "亮" },
   "shots": [
     {
       "id": "S01",
+      "direction": {
+        "framing": "远景",
+        "blocking": "停在灯室门前，手离开灯芯",
+        "performance": "卸下重担，尾音放松",
+        "sound": "风声渐弱",
+        "move": "hold"
+      },
+      "requires": {
+        "灯芯": "亮"
+      },
+      "sets": {
+        "灯芯": "熄灭",
+        "林.位置": "门口"
+      },
       "scene": "North Cape",
-      "roles": [
-        "Lin"
-      ],
+      "roles": ["Lin"],
       "purpose": "The watch ends",
       "action": "林把最后一桶灯油倒回罐子。海面只剩一条银线。",
       "camera": "Wide · locked",
@@ -55,10 +68,22 @@
     },
     {
       "id": "S02",
+      "direction": {
+        "framing": "长焦",
+        "blocking": "视线从门把转向海面",
+        "performance": "屏住呼吸，等第三次闪光",
+        "sound": "三次短促信号",
+        "move": "push"
+      },
+      "requires": {
+        "灯芯": "熄灭",
+        "林.位置": "门口"
+      },
+      "sets": {
+        "林.知道求救": "是"
+      },
       "scene": "North Cape",
-      "roles": [
-        "Lin"
-      ],
+      "roles": ["Lin"],
       "purpose": "A signal",
       "action": "远处闪过三点白光。林已经走到门边，又停下来。",
       "camera": "Long lens · push in",
@@ -69,10 +94,23 @@
     },
     {
       "id": "S03",
+      "direction": {
+        "framing": "中景",
+        "blocking": "从火柴向上摇到灯室",
+        "performance": "手先动，轻声回答",
+        "sound": "火柴擦响",
+        "move": "rise"
+      },
+      "requires": {
+        "林.知道求救": "是",
+        "灯芯": "熄灭"
+      },
+      "sets": {
+        "灯芯": "亮",
+        "林.位置": "灯室"
+      },
       "scene": "North Cape",
-      "roles": [
-        "Lin"
-      ],
+      "roles": ["Lin"],
       "purpose": "An answer",
       "action": "林划亮火柴，把油重新灌回灯里。灯束穿过雾层。",
       "camera": "Medium · tilt up",
@@ -83,10 +121,21 @@
     },
     {
       "id": "S04",
+      "direction": {
+        "framing": "远景",
+        "blocking": "船越过礁石后再收起钥匙",
+        "performance": "停一拍再离场",
+        "sound": "海浪，尾音渐隐",
+        "move": "pull"
+      },
+      "requires": {
+        "灯芯": "亮"
+      },
+      "sets": {
+        "小船": "安全"
+      },
       "scene": "North Cape",
-      "roles": [
-        "Lin"
-      ],
+      "roles": ["Lin"],
       "purpose": "Safe passage",
       "action": "一艘小船拐过礁石。晨光里，林收起了钥匙。",
       "camera": "Wide · pull back",
