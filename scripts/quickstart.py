@@ -27,17 +27,21 @@ def main():
     state = out / "run_state.json"
     mock = subprocess.run([sys.executable, str(ROOT / "scripts/run_mock.py"), str(manifest), "--state", str(state)], cwd=ROOT, capture_output=True, text=True, check=True)
     (out / "mock_result.json").write_text(mock.stdout, encoding="utf-8")
+    ready = json.loads(mock.stdout)["status"] == "succeeded"
     artifacts = {
-        "status": "READY_FOR_PROVIDER_REVIEW",
+        "status": "READY_FOR_PROVIDER_REVIEW" if ready else "NEEDS_REVIEW",
         "manifest": str(manifest),
         "out": str(out),
         "artifacts": {p.name: str(p) for p in sorted(out.iterdir()) if p.is_file()},
-        "next": "Review qa_result.json, then choose an explicitly approved provider adapter.",
+        "next": ("Review qa_result.json, then choose an explicitly approved provider adapter."
+                 if ready else "Inspect mock_result.json before approving revisions or resuming."),
     }
     index = out / "quickstart.json"
     artifacts["artifacts"][index.name] = str(index)
     index.write_text(json.dumps(artifacts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(artifacts, ensure_ascii=False, indent=2))
+    if not ready:
+        raise SystemExit(2)
 
 if __name__ == "__main__":
     main()

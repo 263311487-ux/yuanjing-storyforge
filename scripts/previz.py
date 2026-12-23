@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
-import argparse,json,html
+"""Legacy entry point for the offline storyboard."""
 from pathlib import Path
-p=argparse.ArgumentParser();p.add_argument('manifest');p.add_argument('--out',default='previz.html');a=p.parse_args();d=json.loads(Path(a.manifest).read_text(encoding='utf-8')); rows=''.join('<tr>'+''.join(f'<td>{html.escape(str(s.get(k,"")))}</td>' for k in ['id','duration','purpose','action','camera','end_state'])+'</tr>' for s in d.get('shots',[])); Path(a.out).parent.mkdir(parents=True,exist_ok=True); Path(a.out).write_text('<meta charset="utf-8"><h1>'+html.escape(d.get('title','Episode'))+'</h1><table border="1"><tr><th>ID</th><th>Sec</th><th>Purpose</th><th>Action</th><th>Camera</th><th>End</th></tr>'+rows+'</table>',encoding='utf-8');print('WROTE',a.out)
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from ai_comic_drama.studio import main
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    if "--out" not in args and not any(arg.startswith("--out=") for arg in args):
+        args.extend(["--out", "previz.html"])
+    raise SystemExit(main(["studio", "--no-open", *args]))

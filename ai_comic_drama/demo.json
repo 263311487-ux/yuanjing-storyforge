@@ -1,0 +1,99 @@
+{
+  "schema_version": "0.1",
+  "episode_id": "light-01",
+  "title": "The Last Beacon · 最后一束光",
+  "language": "zh-CN",
+  "ratio": "16:9",
+  "delivery": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "audio": true,
+    "subtitles": true
+  },
+  "release_metadata": {
+    "platform": "demo",
+    "ai_disclosure": "Illustrated offline storyboard",
+    "copyright_basis": "Original demo",
+    "cover": "Storyboard frame 1",
+    "description": "At dawn, a retired keeper sees one last request."
+  },
+  "provider": {
+    "name": "mock",
+    "model": "offline-preview",
+    "mode": "dry-run"
+  },
+  "budget": {
+    "max_attempts": 12,
+    "max_shot_attempts": 2
+  },
+  "assets": {
+    "characters": [
+      {
+        "id": "Lin"
+      }
+    ],
+    "scenes": [
+      {
+        "id": "North Cape"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "scene": "North Cape",
+      "roles": [
+        "Lin"
+      ],
+      "purpose": "The watch ends",
+      "action": "林把最后一桶灯油倒回罐子。海面只剩一条银线。",
+      "camera": "Wide · locked",
+      "end_state": "Light out",
+      "dialogue": "今天以后，不用守夜了。",
+      "duration": 6
+    },
+    {
+      "id": "S02",
+      "scene": "North Cape",
+      "roles": [
+        "Lin"
+      ],
+      "purpose": "A signal",
+      "action": "远处闪过三点白光。林已经走到门边，又停下来。",
+      "camera": "Long lens · push in",
+      "end_state": "Keeper turns",
+      "dialogue": "",
+      "duration": 5,
+      "continuity_from": "S01"
+    },
+    {
+      "id": "S03",
+      "scene": "North Cape",
+      "roles": [
+        "Lin"
+      ],
+      "purpose": "An answer",
+      "action": "林划亮火柴，把油重新灌回灯里。灯束穿过雾层。",
+      "camera": "Medium · tilt up",
+      "end_state": "Light returns",
+      "dialogue": "看见你了。",
+      "duration": 6,
+      "continuity_from": "S02"
+    },
+    {
+      "id": "S04",
+      "scene": "North Cape",
+      "roles": [
+        "Lin"
+      ],
+      "purpose": "Safe passage",
+      "action": "一艘小船拐过礁石。晨光里，林收起了钥匙。",
+      "camera": "Wide · pull back",
+      "end_state": "Boat clears reef",
+      "dialogue": "",
+      "duration": 7,
+      "continuity_from": "S03"
+    }
+  ]
+}

@@ -7,3 +7,5 @@ work/
 *.mp3
 .env
 .DS_Store
+build/
+*.egg-info/

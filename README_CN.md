@@ -1,0 +1,50 @@
+# Yuanjing Storyforge · 元境·漫界工坊
+
+在付费生成前看一遍全片节奏，逐镜记录修改意见，核对字幕与预算。Studio 是当前分支的开发预览，正式版 1.9.3 尚未包含这些功能。
+
+![《最后一束光》分镜预演](assets/studio-preview.png)
+
+## 先看一遍示例
+
+在仓库根目录用 Python 3.11 或更新版本运行。Windows 可将 python3 换成 python 或 py -3.11。
+
+```sh
+python3 -m ai_comic_drama.studio demo
+```
+
+《最后一束光》使用四幅原创概念图，全长 24 秒。点击播放或拖动滑块，选择镜头写下意见，关闭前点「导出审片笔记」。页面本地运行，无需模型账号。示例费率仅作说明。
+
+## 试自己的故事
+
+```sh
+python3 -m pip install .
+python3 scripts/init_manifest.py --out work/my-episode.json --title "我的第一集"
+```
+
+编辑生成的清单，填写人物、场景、动作、镜头和时长。先用仓库样例验证命令，再把下列路径换成自己的清单。
+
+```sh
+python3 scripts/validate_manifest.py examples/episode.json --strict
+storyforge studio examples/episode.json --rate 0.588 --minimum 6
+storyforge report examples/episode.json --rate 0.588 --minimum 6 --cap 10
+python3 scripts/quickstart.py examples/episode.json --out work/first
+```
+
+- 默认页面在 `work/studio.html`，报告在 `work/review.json`。用 `--out` 指定新位置，避免覆盖旧结果。
+- 加 `--boards 图片目录`，按镜头编号放置 S01.jpg、S02.png 等。自带图片会嵌入 HTML，分享前请检查内容。没有图片的镜头显示文字卡。
+- 加 `--srt 文件路径` 检查外部字幕。标记过快、过长、过短、重叠等问题，点击提示跳到对应时刻。默认时间轴由剧本推算，未做语音识别。
+- `--receipts` 接收按镜头汇总的 JSON，例如 `{"S01":"3.53"}`。金额由使用者提供。未提交回执的镜头保留待核实状态。
+- 报告的 `--cap` 超额返回退出码 2。对实际运行器设置预算，需要在清单里同时配置 `budget.video_pricing` 和 `budget.max_reserved`。详见[操作说明](references/studio.md)。
+
+## 修改和返修
+
+```sh
+python3 scripts/run_mock.py examples/episode.json --state work/demo-state.json
+python3 scripts/run_mock.py examples/episode.json --state work/demo-state.json --dry-run
+```
+
+修改镜头后先查看计划。只有字幕文字修订时，用镜头字段 `subtitle`，保留原始 `dialogue`。需要重新生成的改动会标记为 `revise`，确认后给模拟运行命令加 `--approve-revisions`。结果不明的任务先查证，历史状态缺少输入指纹也需要人工复核。模拟运行不生成实际视频。
+
+下载过返修镜头后，拼片必须使用对应的 `--state`。技术验收、内容审查和发布批准分别记录。
+
+[英文文档](README.md) · [路线图](ROADMAP.md) · [贡献指南](CONTRIBUTING.md) · [Apache-2.0](LICENSE)

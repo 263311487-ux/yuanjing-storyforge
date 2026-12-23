@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Preview timed storyboards, local reference images, SRT issues and per-shot costs in an offline Studio page.
+- Track changed inputs, preserve revisions and stop before resubmitting unresolved jobs.
+- Add state-aware assembly, a packaged demo and the storyforge command.
+- Align the Python module and development wheel version. Latest published release remains 1.9.3.
+
 - Rebrand the repository and skill as Yuanjing Storyforge / 元境·漫界工坊; retain `ai-comic-drama` as a search-compatibility keyword and Python module name.
 - Use `$yuanjing-storyforge` as the canonical skill invocation name.
 - Bind publish approvals to every supplied release file with SHA-256 verification; changed media or evidence reports now block delivery.

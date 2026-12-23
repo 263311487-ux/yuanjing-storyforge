@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:"
+  />
+  <title>Storyforge Studio · 分镜预演</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #111416;
+      color: #f4f2ed;
+      font:
+        15px/1.55 system-ui,
+        "Microsoft YaHei",
+        sans-serif;
+    }
+    main {
+      max-width: 1260px;
+      margin: auto;
+      padding: 22px 4% 44px;
+    }
+    header,
+    .row,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    header {
+      border-bottom: 1px solid #34393b;
+      padding-bottom: 17px;
+    }
+    header b {
+      letter-spacing: 0.02em;
+      font-size: 19px;
+    }
+    i {
+      color: #f5bd78;
+      font-style: normal;
+    }
+    small,
+    label,
+    time {
+      color: #b0bec4;
+      font:
+        12px/1.6 ui-monospace,
+        monospace;
+      letter-spacing: 0.05em;
+    }
+    .end {
+      margin-left: auto;
+    }
+    h1 {
+      font-size: clamp(22px, 3vw, 33px);
+      margin: 22px 0 15px;
+      letter-spacing: -0.03em;
+    }
+    h2 {
+      margin: 7px 0 14px;
+      font-size: 23px;
+      line-height: 1.25;
+    }
+    p,
+    h2,
+    dd,
+    h1 {
+      overflow-wrap: anywhere;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 2.15fr 1fr;
+      gap: 26px;
+    }
+    figure {
+      margin: 0;
+      position: relative;
+      background: #20282f;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    figcaption {
+      position: absolute;
+      bottom: 6%;
+      left: 8%;
+      width: 84%;
+      text-align: center;
+      font-weight: 600;
+      font-size: clamp(14px, 1.6vw, 20px);
+      text-shadow: 0 2px 4px #000;
+      overflow-wrap: anywhere;
+    }
+    #badge {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      background: #10161bc9;
+      padding: 4px 9px;
+      color: #fff;
+    }
+    aside {
+      padding: 5px 0;
+    }
+    aside p {
+      min-height: 3em;
+      color: #dbe3e5;
+    }
+    dl {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px 16px;
+      font-size: 14px;
+    }
+    dt {
+      color: #9bacb1;
+    }
+    dd {
+      margin: 0;
+    }
+    nav {
+      margin-top: 13px;
+      gap: 7px;
+    }
+    input {
+      accent-color: #f5bd78;
+      min-width: 70px;
+      flex: 1;
+    }
+    button {
+      cursor: pointer;
+      border: 1px solid #40494e;
+      background: #20262a;
+      color: inherit;
+      border-radius: 6px;
+      padding: 8px 13px;
+      font: inherit;
+    }
+    button:hover,
+    button:focus-visible {
+      border-color: #ffe0ba;
+    }
+    #play {
+      background: #f5bd78;
+      color: #171819;
+      min-width: 84px;
+      font-weight: 600;
+    }
+    #strip {
+      display: flex;
+      gap: 6px;
+      overflow: auto;
+      padding: 8px 0 16px;
+    }
+    #strip button {
+      flex: 1 0 125px;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-top: 3px solid #506573;
+    }
+    #strip button[aria-current="true"] {
+      background: #352b21;
+      border-color: #f5bd78;
+    }
+    #strip small {
+      display: block;
+      color: #d7dddf;
+    }
+    section {
+      padding-top: 16px;
+      border-top: 1px solid #34393b;
+      margin-top: 20px;
+    }
+    .warn {
+      color: #ffc783;
+    }
+    #issues {
+      max-height: 180px;
+      overflow: auto;
+    }
+    #issues button {
+      margin: 5px 8px 0 0;
+      text-align: left;
+    }
+    #summary {
+      color: #d1dddd;
+      font-size: 14px;
+    }
+    @media (max-width: 780px) {
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      main {
+        padding-top: 15px;
+      }
+      aside p {
+        min-height: 0;
+      }
+      nav time {
+        width: 100%;
+      }
+      .row {
+        gap: 6px;
+      }
+      header small {
+        display: none;
+      }
+      #strip button {
+        flex-basis: 140px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <b><i>◩</i> Storyforge <i>Studio</i></b
+      ><small>OFFLINE / 分镜预演</small
+      ><button class="end" id="save">导出审片笔记 ↓</button>
+    </header>
+    <h1 id="title"></h1>
+    <div class="grid">
+      <div>
+        <figure>
+          <div id="art" style="height: 100%"></div>
+          <small id="badge"></small>
+          <figcaption id="sub"></figcaption>
+        </figure>
+        <nav>
+          <button id="prev" aria-label="上一镜">❮</button
+          ><button id="play">▶ 播放</button
+          ><button id="next" aria-label="下一镜">❯</button
+          ><input
+            type="range"
+            id="seek"
+            min="0"
+            step=".01"
+            aria-label="时间轴"
+          /><time id="clock"></time>
+        </nav>
+      </div>
+      <aside>
+        <small id="index"></small>
+        <h2 id="purpose"></h2>
+        <p id="action"></p>
+        <dl id="facts"></dl>
+        <label for="memo">审片笔记 · 仅本页暂存，退出前请导出</label>
+        <textarea
+          id="memo"
+          rows="2"
+          style="
+            width: 100%;
+            background: #191e21;
+            color: white;
+            border: 1px solid #465256;
+            border-radius: 5px;
+            padding: 8px;
+            font: inherit;
+          "
+        ></textarea>
+      </aside>
+    </div>
+    <section>
+      <div class="row">
+        <b>分镜时间轴</b><small id="meta"></small
+        ><span id="summary" class="end"></span>
+      </div>
+      <div id="strip"></div>
+    </section>
+    <div class="row"><b>字幕复核</b><small id="check"></small></div>
+    <div id="issues"></div>
+  </main>
+  <script type="application/json" id="payload">
+    %%DATA%%
+  </script>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      data = JSON.parse($("payload").textContent);
+    const shots = data.shots,
+      starts = [],
+      notes = Object.create(null),
+      buttons = [];
+    let total = 0,
+      pos = 0,
+      current = -1,
+      playing = false,
+      previous;
+    const put = (id, v) => ($(id).textContent = v);
+    function button(parent, label, click) {
+      const el = document.createElement("button");
+      el.textContent = label;
+      el.onclick = click;
+      $(parent).append(el);
+      return el;
+    }
+    function artwork(i) {
+      const sky = ["#29445f", "#172839", "#473c57", "#d48163"][i],
+        glow = ["#a8cfda", "#7894aa", "#d99176", "#ffe2ac"][i];
+      const stars = Array.from(
+        { length: 44 },
+        (_, k) =>
+          '<circle cx="' +
+          ((k * 127) % 960) +
+          '" cy="' +
+          ((k * k * 41) % 276) +
+          '" r="' +
+          ((k % 3) * 0.4 + 0.5) +
+          '" fill="white" opacity=".55"/>',
+      ).join("");
+      const waves = Array.from(
+        { length: 52 },
+        (_, k) =>
+          '<path d="M' +
+          ((k * 83) % 940) +
+          " " +
+          (354 + ((k * k * 43) % 185)) +
+          "h" +
+          (12 + (k % 6) * 9) +
+          '" stroke="' +
+          glow +
+          '" opacity=".36" stroke-width="2"/>',
+      ).join("");
+      const boat = [816, 718, 615, 502][i];
+      return (
+        '<svg viewBox="0 0 960 540" aria-label="灯塔分镜示意图"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="' +
+        sky +
+        '"/><stop offset="1" stop-color="' +
+        glow +
+        '"/></linearGradient></defs>' +
+        '<rect width="960" height="370" fill="url(#sky)"/>' +
+        stars +
+        '<circle cx="715" cy="' +
+        [128, 170, 255, 300][i] +
+        '" r="49" fill="#fff3cc" opacity=".82"/>' +
+        '<path fill="#314558" d="M0 285L122 258L360 343L512 306L600 327L850 286L960 244V402H0Z"/>' +
+        '<rect y="342" width="960" height="198" fill="#193648"/>' +
+        waves +
+        '<path fill="#0b1c28" d="M0 294L130 320L276 307L357 338L416 398L486 415L534 480L625 540H0Z"/>' +
+        '<g transform="translate(234 123)"><path d="M-29 207L-14 0H14L33 202Z" fill="#f1cfab"/><path d="M0 0H14L33 202L0 191Z" fill="#996862"/><path d="M-23 26H25V17H20V-9L0 -29L-21 -9V17H-23ZM-5 68H5V88H-5ZM-5 140H5V160H-5Z" fill="#102331"/><path d="M-14 12V-6H14V12Z" fill="' +
+        (i >= 2 ? "#ffdf8b" : "#496479") +
+        '"/></g>' +
+        (i >= 2
+          ? '<path d="M247 123L960 40V315Z" fill="#fff1be" opacity=".38"/>'
+          : "") +
+        '<g transform="translate(' +
+        boat +
+        ' 362)"><path d="M-43 0H43L24 13H-25Z M-11 0V-18H15V0 M2 -15V-51" fill="#0b1724" stroke="#0b1724" stroke-width="3"/><circle cy="-50" r="5" fill="#fff3bb"/></g></svg>'
+      );
+    }
+    function draw(t) {
+      pos = Math.min(total, Math.max(0, t));
+      $("seek").value = pos;
+      put("clock", pos.toFixed(1) + " / " + total.toFixed(1) + "s");
+      const i = starts.findLastIndex((s) => s <= pos),
+        s = shots[i];
+      put(
+        "sub",
+        data.cues
+          .filter((c) => c.start <= pos && pos < c.end)
+          .map((c) => c.text)
+          .join(" · "),
+      );
+      if (current === i) return;
+      current = i;
+      buttons.forEach((b, j) => b.setAttribute("aria-current", j === i));
+      const active = buttons[i],
+        strip = $("strip");
+      if (
+        active.offsetLeft < strip.scrollLeft + strip.offsetLeft ||
+        active.offsetLeft + active.offsetWidth >
+          strip.scrollLeft + strip.offsetLeft + strip.clientWidth
+      )
+        strip.scrollLeft = active.offsetLeft - strip.offsetLeft;
+      put(
+        "index",
+        "SHOT " + (i + 1) + " / " + shots.length + "   ·   " + s.duration + "s",
+      );
+      put("purpose", s.purpose || s.id);
+      put("action", s.action || "");
+      $("memo").value = notes[s.id] || "";
+      put(
+        "badge",
+        s.id + "  /  " + (data.illustrated ? "概念分镜" : "文字分镜"),
+      );
+      $("art").style.cssText = "height:100%";
+      if (s.still) {
+        const img = document.createElement("img");
+        img.src = s.still;
+        img.alt = s.purpose || s.id;
+        img.style.cssText = "width:100%;height:100%;object-fit:contain";
+        $("art").replaceChildren(img);
+        put("badge", s.id + " / 参考分镜");
+      } else if (data.illustrated) $("art").innerHTML = artwork(i % 4);
+      else {
+        put("art", s.action || s.purpose || s.id);
+        $("art").style.cssText =
+          "height:100%;padding:12%;display:grid;place-items:center;background:linear-gradient(125deg,#1a2a35,#405157);font-size:clamp(15px,2vw,27px);overflow:auto;overflow-wrap:anywhere";
+      }
+      const b = data.budget?.shots[s.id];
+      $("facts").replaceChildren();
+      for (const [key, val] of [
+        ["镜头", s.camera],
+        ["场景", s.scene],
+        ["人物", s.roles?.join(" · ")],
+        ["承接", s.continuity_from],
+        ["落点", s.end_state],
+        [
+          "估算 / 预留",
+          b && b.estimate + " / " + b.reserved + " " + data.currency,
+        ],
+        ["回执", b && (b.reported ?? "待核实")],
+      ]) {
+        if (!val) continue;
+        const dt = document.createElement("dt"),
+          dd = document.createElement("dd");
+        dt.textContent = key;
+        dd.textContent = val;
+        $("facts").append(dt, dd);
+      }
+    }
+    function pause() {
+      playing = false;
+      put("play", "▶ 播放");
+    }
+    function jump(t) {
+      pause();
+      draw(t);
+    }
+    function tick(now) {
+      if (!playing) return;
+      draw(pos + (now - previous) / 1000);
+      previous = now;
+      if (pos >= total) pause();
+      else frame = requestAnimationFrame(tick);
+    }
+    let frame;
+    $("play").onclick = () => {
+      if (playing) return pause();
+      if (pos >= total) draw(0);
+      playing = true;
+      put("play", "Ⅱ 暂停");
+      previous = performance.now();
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(tick);
+    };
+    $("prev").onclick = () => jump(starts[Math.max(0, current - 1)]);
+    $("next").onclick = () =>
+      jump(starts[Math.min(shots.length - 1, current + 1)]);
+    $("seek").oninput = (e) => jump(Number(e.target.value));
+    $("memo").oninput = (e) => (notes[shots[current].id] = e.target.value);
+    $("save").onclick = () => {
+      const link = document.createElement("a");
+      link.download = "review-notes.json";
+      link.href = URL.createObjectURL(
+        new Blob([JSON.stringify({ title: data.title, notes }, null, 2)], {
+          type: "application/json",
+        }),
+      );
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    };
+    shots.forEach((s, i) => {
+      starts.push(total);
+      total += Number(s.duration);
+      const btn = button("strip", s.purpose || s.id, () => jump(starts[i]));
+      const small = document.createElement("small");
+      small.textContent = s.id + "   /   " + s.duration + "s";
+      btn.prepend(small);
+      btn.style.flexGrow = s.duration;
+      buttons.push(btn);
+    });
+    $("seek").max = total;
+    put("title", data.title);
+    put(
+      "meta",
+      shots.length + " 镜 · " + total.toFixed(1) + "s · " + data.ratio,
+    );
+    const fees = data.budget?.totals;
+    put(
+      "summary",
+      fees
+        ? data.currency +
+            "  估算 " +
+            fees.estimate +
+            " · 预留 " +
+            fees.reserved +
+            " · 已报 " +
+            fees.reported +
+            " · 待核实 " +
+            fees.pending +
+            " 镜" +
+            (data.budget.over_budget ? " · 超预算" : "")
+        : "未提供费率",
+    );
+    if (data.budget?.over_budget) $("summary").className = "end warn";
+    const flags = {
+      short: "过短",
+      long: "过长",
+      fast: "阅读过快",
+      invalid: "时间无效",
+      overlap: "时间重叠",
+      empty: "空字幕",
+    };
+    let count = 0;
+    for (const c of data.cues) {
+      if (!c.flags.length) continue;
+      count++;
+      button(
+        "issues",
+        c.start.toFixed(2) +
+          "s · " +
+          c.flags.map((f) => flags[f]).join(" / ") +
+          " · " +
+          c.text,
+        () => jump(c.start),
+      );
+    }
+    put(
+      "check",
+      (data.source === "SRT" ? "外部 SRT" : "计划时间轴") +
+        " · " +
+        data.cues.length +
+        " 条 · " +
+        count +
+        " 条需复核",
+    );
+    draw(0);
+  </script>
+</html>

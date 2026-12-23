@@ -1,22 +1,30 @@
 # Yuanjing Storyforge · 元境·漫界工坊
 
-![Yuanjing Storyforge · 元境·漫界工坊](assets/social-preview.svg)
+Plan the cut before spending money on video. Play a timed shot list, review captions, compare quotes and identify changed shots in a local browser.
 
+[简体中文](README_CN.md) · [Studio guide](references/studio.md) · [Roadmap](ROADMAP.md) · [Latest stable release](https://github.com/263311487-ux/yuanjing-storyforge/releases/latest)
 
-**Yuanjing Storyforge** (元境·漫界工坊), formerly `ai-comic-drama`, is the unique name of this manifest-first comic-drama production skill. Search compatibility keywords: AI comic drama, AI short drama, 漫剧 skill.
+![Studio showing The Last Beacon, shot timing and the cost breakdown](assets/studio-preview.png)
 
-Source release **1.9.3**, published 2026-10-09. The repository exposes a zero-runtime-dependency Python compatibility package named `yuanjing-storyforge`; its import module remains `ai_comic_drama` for compatibility.
+## Try the Studio preview
 
-[![CI](https://github.com/263311487-ux/yuanjing-storyforge/actions/workflows/ci.yml/badge.svg)](https://github.com/263311487-ux/yuanjing-storyforge/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/yuanjing-storyforge?style=flat-square)](https://pypi.org/project/yuanjing-storyforge/)
-[![Python](https://img.shields.io/pypi/pyversions/yuanjing-storyforge?style=flat-square)](https://pypi.org/project/yuanjing-storyforge/)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE) [![Release](https://img.shields.io/github/v/release/263311487-ux/yuanjing-storyforge)](https://github.com/263311487-ux/yuanjing-storyforge/releases)
+From a source checkout with Python 3.11 or newer, run the illustrated 24-second example. It uses four original SVG frames and a sample price. No sign-in, network calls or paid generation.
 
-Manifest-first Agent Skill for planning and validating AI comic-drama production. It provides provider-neutral contracts, offline resumable runs, cost gates, subtitle and assembly planning, optional encoding, technical QA, and auditable human review gates.
+```sh
+python3 -m ai_comic_drama.studio demo
+```
 
-**Keywords:** AI comic drama, AI short drama, storyboard manifest, Seedance workflow, video generation pipeline, Codex Agent Skill, technical QA, human content review.
+Or install the development checkout locally and use the CLI.
 
-It is designed to be safe to try locally: examples and CI do not call paid providers. Video generation remains an explicit provider opt-in.
+```sh
+python3 -m pip install .
+storyforge studio examples/episode.json --rate 0.588 --minimum 6
+storyforge report examples/episode.json --rate 0.588 --cap 10
+```
+
+Open `work/studio.html` in a modern browser. Use the timeline to review each shot. Export your notes before closing. The preview UI currently uses Chinese controls. Bring your own local frames with `--boards`, or use the text cards. `--no-open` writes the file without launching a browser.
+
+**Development preview** · Studio is available in this checkout. The published 1.9.3 release predates it. The project was formerly `ai-comic-drama`. Python imports still use `ai_comic_drama`.
 
 ## Install as an agent skill
 
@@ -51,13 +59,13 @@ Open `work/quickstart/previz.html`, then inspect `quickstart.json` for the artif
 |---|---|---|
 | Manifest, quickstart, mock and planning | Python 3.11+ standard library | Ubuntu CI; macOS local |
 | Optional disposable MP4 and technical QA | `ffmpeg` and `ffprobe` on PATH, with libx264 and AAC encoders | macOS local; not required for first success |
-| Windows use | Python 3.11+ (`py -3.11` may replace `python3`); optional encoder binaries on PATH | Not a current CI target; validate locally |
+| Windows use | Python 3.11+ (`py -3.11` may replace `python3`); optional encoder binaries on PATH | Included in the CI matrix |
 | Actual video generation | Separately installed provider, approved budget and explicit execution | Not exercised by offline examples |
 
 ## What it does
 
 - Offline shot-manifest checks.
-- Text storyboard HTML (not a visual animatic).
+- Timed HTML storyboard with optional local stills and exportable review notes.
 - Cost estimates using user-supplied per-second rates.
 - Content-review records with explicit `PASS`, `PENDING_HUMAN_REVIEW`, and `FAIL` states.
 - Separate publish approval records bound to the reviewed report hash.
@@ -109,13 +117,15 @@ Run the complete provider-neutral first-success workflow:
 python3 scripts/quickstart.py
 ```
 
-It validates the manifest, generates a text previz, creates a pending human-review report, writes subtitles and an assembly plan, runs the offline resumable mock, and writes `work/quickstart/quickstart.json`. No paid API is called.
+It validates the manifest, builds a local interactive storyboard, creates a pending human-review report, writes subtitles and an assembly plan, runs the offline resumable mock, and writes `work/quickstart/quickstart.json`. No paid API is called.
 
 The mock provider exercises resumable state, shot-level attempts, and episode budgets without network access:
 
 ```sh
 python3 scripts/run_mock.py examples/episode.json --state work/run_state.json
 ```
+
+Before resuming a changed manifest, inspect `scripts/run_mock.py MANIFEST --state STATE --dry-run`. Use `--approve-revisions` only after reviewing the changed shots. Older state files without fingerprints require manual reconciliation. See the [revision guide](references/studio.md) for assembly and cost limits.
 
 ## Seedance plan (explicit opt-in)
 

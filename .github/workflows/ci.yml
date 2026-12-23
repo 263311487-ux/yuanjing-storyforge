@@ -2,6 +2,7 @@ name: CI
 on: [push, pull_request]
 env:
   PYTHONIOENCODING: utf-8
+  PYTHONUTF8: "1"
 jobs:
   offline:
     strategy:
@@ -25,4 +26,7 @@ jobs:
       - run: python scripts/estimate_cost.py examples/episode.json --rate 0.35 --pass-rate 0.65 --versions 3
       - run: python scripts/qa_report.py --manifest examples/episode.json --out work/ci-qa.json
       - run: python scripts/quickstart.py examples/episode.json --out work/ci-quickstart
+      - run: storyforge demo --no-open --out work/ci-demo.html
+      - run: storyforge report examples/episode.json --rate 0.588 --minimum 6
+      - run: python scripts/validate_manifest.py ai_comic_drama/demo.json --strict
       - run: python -m unittest discover -s tests -p 'test_*.py'
