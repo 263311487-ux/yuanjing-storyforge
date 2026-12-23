@@ -29,6 +29,11 @@ jobs:
       - run: storyforge report --strict-story --out work/ci-story.json
       - run: storyforge retakes --no-open --out work/retakes.html
       - run: node tests/retakes.test.cjs
+      - run: node tests/character-continuity.test.cjs
+      - run: python scripts/validate_manifest.py examples/continuity/ep01.json --strict
+      - run: python scripts/validate_manifest.py examples/continuity/ep02.json --strict
+      - run: storyforge captions examples/captions/current.srt examples/captions/revised.srt --no-open --out work/ci-captions.html
+      - run: storyforge receipts examples/receipts/retakes.json examples/receipts/receipts.json --out work/ci-receipts.json
       - run: storyforge demo --no-open --out work/ci-demo.html
       - run: storyforge report examples/episode.json --rate 0.588 --minimum 6
       - run: python scripts/validate_manifest.py ai_comic_drama/demo.json --strict

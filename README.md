@@ -18,6 +18,20 @@ Click **试一试 · 把钥匙留给林** in the three-episode example. One shot
 
 ![Studio showing The Last Beacon, shot timing and the cost breakdown](assets/studio-preview.png)
 
+## Check the cut after an edit
+
+From an installed checkout try the offline examples.
+
+```sh
+storyforge captions examples/captions/current.srt examples/captions/revised.srt --out work/check.html
+storyforge retakes examples/continuity/ep01.json examples/continuity/ep02.json
+storyforge receipts examples/receipts/retakes.json examples/receipts/receipts.json
+```
+
+- [Compare two subtitle tracks](references/captions.md) and listen to an optional local audio file. Review repeated lines and timing differences before exporting a new SRT. No transcription service is used.
+- [Check a character across two episodes](examples/continuity/README.md). Move a red ribbon from the right wrist to the left and check the present-day shots independently of the flashbacks.
+- [Reconcile a retake plan](references/receipts.md) with manually supplied charges. One fictional shot here costs CNY 5.30 over two attempts. A second is pending and excluded from the settled comparison. No provider is contacted.
+
 ## Try the Studio preview
 
 From a source checkout with Python 3.11 or newer, run the illustrated 24-second example. It uses four original SVG frames and a sample price. No sign-in, network calls or paid generation.

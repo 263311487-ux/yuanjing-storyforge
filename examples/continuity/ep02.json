@@ -1,0 +1,50 @@
+{
+  "schema_version": "0.1",
+  "episode_id": "EP02",
+  "title": "第一声鼓 · 齐鸣",
+  "language": "zh-CN",
+  "ratio": "9:16",
+  "delivery": {"width": 1080, "height": 1920, "fps": 25, "audio": true, "subtitles": true},
+  "provider": {"name": "mock", "mode": "dry-run"},
+  "budget": {"max_attempts": 6, "max_shot_attempts": 2},
+  "release_metadata": {
+    "platform": "本地演示",
+    "ai_disclosure": "AI 辅助编写的分镜示例",
+    "copyright_basis": "原创虚构故事",
+    "cover": "越过鼓架的红绸",
+    "description": "陆岚举槌，后排终于跟上了她的第一拍。"
+  },
+  "assets": {
+    "characters": [{"id": "lu-lan", "name": "陆岚"}],
+    "scenes": [{"id": "stage", "name": "鼓台"}, {"id": "yard", "name": "练鼓场"}]
+  },
+  "shots": [
+    {
+      "id": "S01", "duration": 4, "scene": "stage", "roles": ["lu-lan"],
+      "purpose": "让最后一排看见起拍",
+      "action": "齐耳短发的陆岚高举右手，腕上的红绸越过鼓架。",
+      "camera": "鼓队后排视角，仰拍",
+      "end_state": "右手的鼓槌停在头顶。",
+      "requires": {"陆岚.发型": "齐耳短发", "陆岚.红绸": "右腕"}
+    },
+    {
+      "id": "S02", "duration": 5, "scene": "stage", "roles": ["lu-lan"],
+      "purpose": "全队同拍",
+      "action": "陆岚一槌落下，整排鼓同时震响。",
+      "camera": "从鼓槌跟到鼓面",
+      "end_state": "鼓面上的水珠齐齐跃起。",
+      "continuity_from": "S01"
+    },
+    {
+      "id": "S03", "duration": 4, "scene": "yard", "roles": ["lu-lan"],
+      "purpose": "闪回师父当年的回答",
+      "action": "长发的陆岚踮起脚，左腕的红绸终于露出鼓架。",
+      "camera": "练鼓场后排固定机位",
+      "dialogue": "举过鼓架。最后一排也要看得见。",
+      "speaker": "师父（画外）",
+      "end_state": "红绸在鼓架上方迎风展开。",
+      "timeline": "三年前排练",
+      "requires": {"陆岚.红绸": "左腕", "陆岚.发型": "长发"}
+    }
+  ]
+}

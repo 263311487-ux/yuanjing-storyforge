@@ -25,6 +25,20 @@ storyforge retakes ep1.json ep2.json ep3.json --apply retakes.json --out work/dr
 
 单价为示例值，不传单价时自有项目显示「未设费率」。只改独立字幕不增加视频生成估算。对白、画面和出镜状态改动按整镜重拍保守估算。另选的复核镜头只参与预算，不改原稿。应用返修单时，原清单内容及顺序必须匹配，新目录必须不存在。完整说明见[返修指南](references/retakes.md)。
 
+## 用三个例子检查返修结果
+
+在仓库根目录安装开发版后可分别试用。
+
+```sh
+storyforge captions examples/captions/current.srt examples/captions/revised.srt --out work/check.html
+storyforge retakes examples/continuity/ep01.json examples/continuity/ep02.json
+storyforge receipts examples/receipts/retakes.json examples/receipts/receipts.json
+```
+
+- [对白校对](references/captions.md)　找到顺序错位的两句，核对重复台词，导出新 SRT。可用 `--audio` 带入本地录音。需自备两份字幕，工具不做语音识别。
+- [跨集角色](examples/continuity/README.md)　把陆岚的红绸从右腕改到左腕，查看下一集受影响的两个镜头。三年前的闪回保留原来造型。
+- [返修对账](references/receipts.md)　第一镜两次尝试合计 5.30 元，比原估算多 0.60 元。第二镜待结算。示例用虚构数据，实际项目需提供对应账单。
+
 ## 先看一遍示例
 
 在仓库根目录用 Python 3.11 或更新版本运行。Windows 可将 python3 换成 python 或 py -3.11。

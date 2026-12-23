@@ -1,0 +1,137 @@
+{
+  "format": "storyforge-revision-1",
+  "source": "1e2c24cb983e2d165c7fc1ea880a66999aa9b09f943aea017beb5c3f097699b4",
+  "pricing": {
+    "rate": "0.588",
+    "minimum": "6",
+    "reserve": "0.10"
+  },
+  "currency": "CNY",
+  "summary": {
+    "redraw": 1,
+    "review": 3,
+    "captions": 1,
+    "keep": 3,
+    "selected": 2,
+    "estimate": 823,
+    "reserved": 905,
+    "full": 3293
+  },
+  "changes": [
+    {
+      "episode": "EP01",
+      "id": "S01",
+      "patch": {
+        "subtitle": "停航。"
+      }
+    },
+    {
+      "episode": "EP01",
+      "id": "S02",
+      "patch": {
+        "action": "林把黄铜钥匙放回自己口袋，朝阿禾摇摇头。",
+        "dialogue": "我自己去。",
+        "sets": {
+          "钥匙.持有人": "林"
+        }
+      }
+    }
+  ],
+  "shots": [
+    {
+      "episode": "EP01",
+      "id": "S01",
+      "kind": "captions",
+      "selected": false,
+      "reasons": [],
+      "price": {
+        "estimate": 353,
+        "reserved": 388
+      }
+    },
+    {
+      "episode": "EP01",
+      "id": "S02",
+      "kind": "redraw",
+      "selected": true,
+      "reasons": [],
+      "price": {
+        "estimate": 470,
+        "reserved": 517
+      }
+    },
+    {
+      "episode": "EP02",
+      "id": "S01",
+      "kind": "keep",
+      "selected": false,
+      "reasons": [],
+      "price": {
+        "estimate": 412,
+        "reserved": 453
+      }
+    },
+    {
+      "episode": "EP02",
+      "id": "S02",
+      "kind": "review",
+      "selected": true,
+      "reasons": [
+        "钥匙.持有人 应为「阿禾」，EP01 / S02 记录为「林」"
+      ],
+      "price": {
+        "estimate": 353,
+        "reserved": 388
+      }
+    },
+    {
+      "episode": "EP02",
+      "id": "S03",
+      "kind": "review",
+      "selected": false,
+      "reasons": [
+        "承接 EP02 / S02 的画面"
+      ],
+      "price": {
+        "estimate": 353,
+        "reserved": 388
+      }
+    },
+    {
+      "episode": "EP03",
+      "id": "S01",
+      "kind": "keep",
+      "selected": false,
+      "reasons": [],
+      "price": {
+        "estimate": 529,
+        "reserved": 582
+      }
+    },
+    {
+      "episode": "EP03",
+      "id": "S02",
+      "kind": "review",
+      "selected": false,
+      "reasons": [
+        "钥匙.持有人 应为「阿禾」，EP01 / S02 记录为「林」"
+      ],
+      "price": {
+        "estimate": 353,
+        "reserved": 388
+      }
+    },
+    {
+      "episode": "EP03",
+      "id": "S03",
+      "kind": "keep",
+      "selected": false,
+      "reasons": [],
+      "price": {
+        "estimate": 470,
+        "reserved": 517
+      }
+    }
+  ],
+  "unit": "minor (1/100)"
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "0.1",
+  "episode_id": "EP01",
+  "title": "第一声鼓 · 上场",
+  "language": "zh-CN",
+  "ratio": "9:16",
+  "delivery": {"width": 1080, "height": 1920, "fps": 25, "audio": true, "subtitles": true},
+  "provider": {"name": "mock", "mode": "dry-run"},
+  "budget": {"max_attempts": 6, "max_shot_attempts": 2},
+  "release_metadata": {
+    "platform": "本地演示",
+    "ai_disclosure": "AI 辅助编写的分镜示例",
+    "copyright_basis": "原创虚构故事",
+    "cover": "鼓面上的红绸",
+    "description": "第一次领鼓，陆岚想起了三年前的排练。"
+  },
+  "assets": {
+    "characters": [{"id": "lu-lan", "name": "陆岚"}],
+    "scenes": [{"id": "stage", "name": "鼓台"}, {"id": "yard", "name": "练鼓场"}]
+  },
+  "story_state": {"陆岚.红绸": "未系"},
+  "shots": [
+    {
+      "id": "S01", "duration": 4, "scene": "stage", "roles": ["lu-lan"],
+      "purpose": "新领鼓登台",
+      "action": "齐耳短发的陆岚走到头鼓前，鼓面上搁着一条红绸。",
+      "camera": "正面中景，缓推",
+      "end_state": "陆岚低头看向红绸。",
+      "sets": {"陆岚.发型": "齐耳短发"}
+    },
+    {
+      "id": "S02", "duration": 5, "scene": "stage", "roles": ["lu-lan"],
+      "purpose": "系上领鼓的标记",
+      "action": "陆岚把红绸系在右腕，拉紧绳结。",
+      "camera": "俯拍双手特写",
+      "end_state": "红绸垂在陆岚右腕下方。",
+      "requires": {"陆岚.红绸": "未系"},
+      "sets": {"陆岚.红绸": "右腕"}
+    },
+    {
+      "id": "S03", "duration": 4, "scene": "yard", "roles": ["lu-lan"],
+      "purpose": "闪回三年前的第一次排练",
+      "action": "长发的陆岚举起系着红绸的左手，后排迟迟没人跟上。",
+      "camera": "从鼓队后排望向陆岚",
+      "dialogue": "师父，他们怎么看不见我？",
+      "end_state": "左腕的红绸被鼓架挡住。",
+      "timeline": "三年前排练",
+      "sets": {"陆岚.红绸": "左腕", "陆岚.发型": "长发"}
+    }
+  ]
+}

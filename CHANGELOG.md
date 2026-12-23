@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Compare two timed subtitle tracks and review candidate lines with optional local audio.
+- Reconcile individual attempts against a retake plan. Separate pending, duplicate and unmatched records.
+- Exercise character changes across the main story and flashbacks with a two-episode example.
+
 - Plan cross-episode revisions offline, trace conflicts, quote optional retakes and save new drafts without changing source files.
 
 - Add shot direction, animated preview, optional audio, declared story-state checks and edit comparisons.

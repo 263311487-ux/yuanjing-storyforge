@@ -14,6 +14,10 @@ Use `python -m ai_comic_drama.studio demo --no-open` for a portable illustrated 
 
 Use `python -m ai_comic_drama.studio retakes EP01.json EP02.json` to review revisions in story order. With no episode files this opens a three-episode offline example. A budget selection is a planning choice only. Preserve the source and use `--apply retakes.json --out NEW_DIRECTORY` to write reviewed text changes. See [retakes](references/retakes.md).
 
+Compare existing UTF-8 subtitle files with `storyforge captions CURRENT.srt CANDIDATE.srt --no-open --out NEW.html`. Add local audio only when requested. These pages contain the scripts and any attached audio. Keep them local. See [caption review](references/captions.md).
+
+For a known plan and matching records, use `storyforge receipts retakes.json receipts.json`. Treat missing or pending charges as unknown. Keep retry costs. This [report](references/receipts.md) never verifies a provider account or changes the budget.
+
 For a first successful offline run, use `python3 scripts/quickstart.py`. It writes a reproducible artifact index under `work/quickstart/` without contacting a paid provider.
 For a new episode, start with `python3 scripts/init_manifest.py --out work/episode.json --title "..."`, fill the required fields, then validate.
 If installation is uncertain, run `python3 scripts/doctor.py`; it reports offline readiness and optional encoder/provider CLI availability without making paid calls.

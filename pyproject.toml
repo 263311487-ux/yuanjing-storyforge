@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "yuanjing-storyforge"
-version = "1.10.0.dev1"
+version = "1.10.0.dev2"
 description = "Manifest-first AI comic-drama production planning and offline QA tools"
 readme = "README_EN.md"
 requires-python = ">=3.11"
@@ -37,4 +37,4 @@ packages = ["ai_comic_drama"]
 storyforge = "ai_comic_drama.studio:main"
 
 [tool.setuptools.package-data]
-ai_comic_drama = ["desk.html", "demo.json", "retakes.html", "retakes.js", "season.json"]
+ai_comic_drama = ["desk.html", "demo.json", "retakes.html", "retakes.js", "season.json", "caption_review.html"]

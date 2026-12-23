@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src data:"
+    />
+    <title>Storyforge Studio · 对白校对</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #10191e;
+        color: #eaf1f3;
+        font:
+          15px/1.6 system-ui,
+          "Microsoft YaHei",
+          sans-serif;
+        margin: 0;
+      }
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 24px 4% 64px;
+      }
+      header,
+      .row,
+      nav {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      header {
+        border-bottom: 1px solid #38464b;
+        padding-bottom: 16px;
+      }
+      strong {
+        font-size: 20px;
+        letter-spacing: -0.6px;
+      }
+      em {
+        font-style: normal;
+        color: #ffc37e;
+      }
+      button,
+      textarea {
+        font: inherit;
+        color: inherit;
+        border: 1px solid #50636d;
+        background: #1b2931;
+        border-radius: 7px;
+        padding: 8px 14px;
+      }
+      button {
+        font-size: 14px;
+        cursor: pointer;
+      }
+      button:focus-visible,
+      button:hover,
+      textarea:focus {
+        outline: 2px solid #ffc37e;
+      }
+      button:disabled {
+        opacity: 0.38;
+        cursor: default;
+      }
+      .end {
+        margin-left: auto;
+      }
+      .primary {
+        background: #ffc37e;
+        color: #181918;
+        font-weight: 650;
+        border-color: transparent;
+      }
+      h1 {
+        margin: 22px 0 2px;
+        line-height: 1.4;
+        font-size: clamp(24px, 3vw, 32px);
+      }
+      p {
+        margin: 5px 0;
+      }
+      small,
+      .muted,
+      footer {
+        font-size: 13px;
+        color: #afc2ca;
+      }
+      #tools {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: #10191ef7;
+        padding: 12px 0;
+        border-bottom: 1px solid #3e5058;
+      }
+      audio {
+        max-width: 100%;
+        width: 100%;
+        height: 40px;
+        display: block;
+        margin: 0 0 12px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      nav {
+        gap: 8px;
+      }
+      nav button[aria-pressed="true"] {
+        color: #152429;
+        background: #daebef;
+      }
+      article {
+        display: grid;
+        grid-template-columns: 160px 1fr 1fr;
+        align-items: start;
+        gap: 22px;
+        padding: 18px 16px;
+        margin-top: 8px;
+        background: #19272e;
+        border-left: 3px solid var(--tone);
+        border-radius: 4px;
+      }
+      .moved {
+        --tone: #ffc37e;
+      }
+      .matched {
+        --tone: #82d9c0;
+      }
+      .repeated {
+        --tone: #d1bbff;
+      }
+      .check {
+        --tone: #96bfed;
+      }
+      article b {
+        color: var(--tone);
+        font-size: 14px;
+      }
+      article button {
+        display: block;
+        margin-top: 8px;
+      }
+      article.active {
+        background: #21343d;
+        outline: 1px solid #8cc9ce;
+      }
+      time {
+        display: block;
+        font:
+          14px/1.7 ui-monospace,
+          Consolas,
+          monospace;
+        color: #e0eff3;
+      }
+      textarea {
+        display: block;
+        background: #10191e;
+        border-color: #3d525d;
+        width: 100%;
+        min-height: 76px;
+        resize: vertical;
+        padding: 8px 11px;
+      }
+      label {
+        font-size: 13px;
+        color: #acc0c8;
+        display: block;
+        margin-bottom: 4px;
+      }
+      article div {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .before {
+        white-space: pre-line;
+        font-size: 16px;
+      }
+      #remaining {
+        margin: 18px 0 0;
+      }
+      details {
+        background: #19272e;
+        padding: 12px 16px;
+      }
+      summary {
+        cursor: pointer;
+      }
+      footer {
+        margin-top: 16px;
+      }
+      #message {
+        color: #92dfcc;
+        font-size: 14px;
+      }
+      @media (max-width: 760px) {
+        main {
+          padding: 15px 4% 40px;
+        }
+        header {
+          gap: 8px;
+        }
+        header strong {
+          width: 100%;
+        }
+        .end {
+          margin-left: 0;
+        }
+        article {
+          grid-template-columns: 1fr;
+          gap: 9px;
+          padding: 13px 14px;
+        }
+        article > div:first-child {
+          display: flex;
+          gap: 8px;
+          align-items: center;
+          flex-wrap: wrap;
+        }
+        article button {
+          margin: 0 0 0 auto;
+        }
+        button {
+          padding: 7px 10px;
+        }
+        #tools {
+          position: static;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <strong>◩ Storyforge <em>Studio</em></strong
+        ><small>离线校对</small>
+        <button id="reset" class="end">还原校对稿</button
+        ><button id="export" class="primary">导出字幕 ↓</button>
+      </header>
+      <h1 id="title"></h1>
+      <p class="muted" id="summary"></p>
+      <div id="tools">
+        <audio controls id="sound" hidden preload="metadata"></audio>
+        <nav id="filters" aria-label="按校对结果筛选"></nav>
+        <p id="message" role="status"></p>
+      </div>
+      <div id="cues"></div>
+      <details id="remaining">
+        <summary id="count"></summary>
+        <div id="unpaired"></div>
+      </details>
+      <footer id="notes"></footer>
+    </main>
+    <script type="application/json" id="source">
+      %%DATA%%
+    </script>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id),
+        data = JSON.parse($("source").textContent);
+      const categories = {
+        all: "全部",
+        moved: "时间有变",
+        repeated: "重复对白",
+        check: "逐句核对",
+        matched: "时间接近",
+      };
+      const labels = {
+        short: "停留短",
+        long: "停留长",
+        fast: "阅读快",
+        invalid: "无效时间",
+        overlap: "重叠",
+        empty: "缺少文字",
+      };
+      const audio = $("sound"),
+        inputs = [],
+        cards = [];
+      let playing = null,
+        stopAt = 0;
+      function el(parent, tag, text, cls = "") {
+        const n = document.createElement(tag);
+        n.className = cls;
+        n.textContent = text;
+        parent.append(n);
+        return n;
+      }
+      function clock(t) {
+        const ms = Math.round(t * 1000);
+        const pad = (x) => String(x).padStart(2, "0");
+        return (
+          pad(Math.floor(ms / 3600000)) +
+          ":" +
+          pad(Math.floor(ms / 60000) % 60) +
+          ":" +
+          pad(Math.floor(ms / 1000) % 60) +
+          "," +
+          String(ms % 1000).padStart(3, "0")
+        );
+      }
+      const short = (t) =>
+        clock(t)
+          .replace(/^00:/, "")
+          .replace(",", ".")
+          .replace(/(\.\d\d)0$/, "$1");
+      const range = (c) => short(c.start) + " – " + short(c.end);
+      const message = (t) => ($("message").textContent = t);
+      function clearClip() {
+        if (playing !== null) cards[playing].classList.remove("active");
+        playing = null;
+      }
+      function play(i) {
+        const c = data.rows[i].cue;
+        audio.pause();
+        clearClip();
+        if (c.start >= audio.duration) {
+          message("这一条超出音轨时长。");
+          return;
+        }
+        audio.currentTime = Math.max(0, c.start - 0.35);
+        stopAt = c.end + 0.35;
+        playing = i;
+        cards[i].classList.add("active");
+        audio.play().catch(() => {
+          clearClip();
+          message("无法播放，请检查音轨格式。");
+        });
+      }
+      if (data.audio) {
+        audio.hidden = false;
+        audio.src = data.audio;
+        audio.ontimeupdate = () => {
+          if (playing !== null && audio.currentTime >= stopAt) {
+            audio.pause();
+            clearClip();
+          }
+        };
+        audio.onended = clearClip;
+        audio.onloadedmetadata = () => {
+          if (data.rows.some((r) => r.cue.end > audio.duration + 0.05))
+            message("校对稿有字幕超出音轨，请核对文件版本。");
+        };
+        const release = () => {
+          if (playing !== null) clearClip();
+        };
+        audio.addEventListener("pointerdown", release);
+        audio.addEventListener("keydown", release);
+      }
+      $("title").textContent = data.title;
+      $("summary").textContent =
+        "原稿 " +
+        data.current.length +
+        " 条   ·   校对稿 " +
+        data.rows.length +
+        " 条   ·   " +
+        (data.audio ? "点「听原声」逐句复核。" : "当前文件未附音轨。") +
+        " 可编辑校对稿文字，导出时保留时间。";
+      $("notes").textContent =
+        "按两份 SRT 比对，忽略标点、空格和大小写，时间容差 " +
+        data.tolerance +
+        " 秒。分类基于载入时的文本，重复、拆句和近义句需要人工核对。校对稿可编辑，关闭前请导出。页面可能含有私人对白和音频。";
+      for (const [k, label] of Object.entries(categories)) {
+        const n = data.rows.filter((r) => k === "all" || r.status === k).length;
+        if (!n) continue;
+        const btn = el($("filters"), "button", label + " " + n);
+        btn.setAttribute("aria-pressed", k === "all");
+        btn.onclick = () => {
+          for (const b of $("filters").children)
+            b.setAttribute("aria-pressed", b === btn);
+          cards.forEach(
+            (card, i) =>
+              (card.hidden = k !== "all" && data.rows[i].status !== k),
+          );
+        };
+      }
+      data.rows.forEach(({ cue, status, overlap, matches, delta }, i) => {
+        const card = el($("cues"), "article", "", status);
+        cards.push(card);
+        const heading = el(card, "div", ""),
+          old = el(card, "div", ""),
+          edit = el(card, "div", "");
+        el(
+          heading,
+          "b",
+          String(i + 1).padStart(2, "0") + " · " + categories[status],
+        );
+        el(heading, "time", range(cue));
+        if (data.audio)
+          el(heading, "button", "▶ 听原声").onclick = () => play(i);
+        el(old, "label", "同一时段的原字幕");
+        el(
+          old,
+          "p",
+          overlap.map((j) => data.current[j].text).join(" / ") ||
+            "该时段没有字幕",
+          "before",
+        );
+        if (matches.length) {
+          const where = matches
+            .map((j) => short(data.current[j].start))
+            .join("、");
+          const change =
+            delta === null || delta === 0
+              ? ""
+              : " · " +
+                (delta > 0 ? "延后" : "提前") +
+                Math.abs(delta).toFixed(2) +
+                " 秒";
+          el(old, "small", "原稿同句起点 " + where + change);
+        } else el(old, "small", "未找到整句匹配，检查分句或漏词。");
+        const label = el(
+          edit,
+          "label",
+          "校对稿 · " +
+            (cue.flags.map((f) => labels[f]).join(" / ") || "可编辑"),
+        );
+        const t = el(edit, "textarea", "");
+        t.rows = Math.max(2, cue.text.split("\n").length);
+        t.value = cue.text;
+        t.id = "cue" + i;
+        label.htmlFor = t.id;
+        t.oninput = () => message("文字已改，导出后保留。");
+        inputs.push(t);
+      });
+      $("remaining").hidden = !data.unpaired.length;
+      $("count").textContent =
+        "原稿未整句匹配 " + data.unpaired.length + " 条 · 查看是否漏词";
+      for (const j of data.unpaired) {
+        const c = data.current[j];
+        el($("unpaired"), "p", range(c) + "　" + c.text);
+      }
+      $("reset").onclick = () => {
+        if (
+          inputs.some((t, i) => t.value !== data.rows[i].cue.text) &&
+          !confirm("还原校对稿？未导出的文字修改会丢失。")
+        )
+          return;
+        inputs.forEach((t, i) => (t.value = data.rows[i].cue.text));
+        message("已还原校对稿。");
+      };
+      $("export").onclick = () => {
+        const out = [];
+        let last = 0;
+        for (const [i, t] of inputs.entries()) {
+          const c = data.rows[i].cue,
+            s = t.value.trim();
+          if (!s || /\n\s*\n/.test(s) || c.start < last || c.end <= c.start) {
+            $("filters").firstChild.click();
+            t.focus();
+            message(
+              "第 " + (i + 1) + " 条文字为空、含空段或时间有误。请核对校对稿。",
+            );
+            return;
+          }
+          out.push(
+            i + 1 + "\n" + clock(c.start) + " --> " + clock(c.end) + "\n" + s,
+          );
+          last = c.end;
+        }
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob([out.join("\n\n") + "\n"], {
+            type: "application/x-subrip;charset=utf-8",
+          }),
+        );
+        a.download = "reviewed.srt";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+        message("已导出新的字幕文件。原稿与音视频未改动。");
+      };
+    </script>
+  </body>
+</html>

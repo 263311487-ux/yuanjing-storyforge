@@ -70,7 +70,14 @@ def main(argv=None):
     if argv and argv[0] == "retakes":
         from .retakes import main as retakes
         return retakes(argv[1:])
-    p = argparse.ArgumentParser(description=__doc__, epilog="storyforge retakes --help for cross-episode revisions")
+    if argv and argv[0] == "captions":
+        from .caption_review import main as captions
+        return captions(argv[1:])
+    if argv and argv[0] == "receipts":
+        from .receipts import main as receipts
+        return receipts(argv[1:])
+    p = argparse.ArgumentParser(description=__doc__, epilog=(
+        "See also: storyforge retakes --help, storyforge captions --help, storyforge receipts --help"))
     p.add_argument("command", choices=["studio", "demo", "report"])
     p.add_argument("manifest", nargs="?", type=Path)
     p.add_argument("--out", type=Path)
